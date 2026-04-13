@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter:    'Inter', sans-serif;
+    --font-playfair: 'Playfair Display', serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-playfair);
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: #ceb49a;
+    color: #2d1c17;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-800 text-white text-sm font-medium rounded-sm
+           hover:bg-brand-900 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-brand-800 text-brand-800 text-sm font-medium rounded-sm
+           hover:bg-brand-800 hover:text-white transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-stone-600 text-sm
+           hover:text-stone-900 hover:bg-stone-100 rounded-sm transition-all duration-150;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-stone-200 rounded-sm text-stone-900 text-sm
+           placeholder:text-stone-400 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600
+           transition-colors duration-150;
+  }
+
+  .card {
+    @apply bg-white border border-stone-100 rounded-sm shadow-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-full;
+  }
+
+  .badge-green  { @apply badge bg-emerald-50  text-emerald-700; }
+  .badge-amber  { @apply badge bg-amber-50    text-amber-700; }
+  .badge-blue   { @apply badge bg-blue-50     text-blue-700; }
+  .badge-red    { @apply badge bg-red-50      text-red-700; }
+  .badge-stone  { @apply badge bg-stone-100   text-stone-600; }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl text-stone-900 leading-tight;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Product card image zoom */
+.product-img-wrap { @apply overflow-hidden; }
+.product-img-wrap img { @apply transition-transform duration-500; }
+.product-img-wrap:hover img { @apply scale-105; }
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f5f5f4; }
+::-webkit-scrollbar-thumb { background: #ceb49a; border-radius: 3px; }
